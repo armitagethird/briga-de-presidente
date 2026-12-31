@@ -1,0 +1,1 @@
+{ "name": "Jogo.Testes.Jogo", "rootNamespace": "Jogo.Testes", "references": ["Jogo", "Jogo.Regras", "Unity.TextMeshPro", "Unity.Networking.Transport", "UnityEngine.TestRunner", "UnityEditor.TestRunner"], "overrideReferences": true, "precompiledReferences": ["nunit.framework.dll"], "autoReferenced": false, "defineConstraints": ["UNITY_INCLUDE_TESTS"] }

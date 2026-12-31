@@ -1,0 +1,22 @@
+* text=auto
+
+*.cs text eol=lf diff=csharp
+*.shader text eol=lf
+*.hlsl text eol=lf
+*.uxml text eol=lf
+*.uss text eol=lf
+
+# Arquivos da Unity em texto
+*.unity text eol=lf
+*.asset text eol=lf
+*.mat text eol=lf
+*.meta text eol=lf
+*.prefab text eol=lf
+*.cubemap text eol=lf
+
+# Gerados pelo jogo: grandes demais para comparar linha a linha
+Assets/Jogo/Gerado/** -diff linguist-generated
+
+*.jpg binary
+*.png binary
+*.ttf binary

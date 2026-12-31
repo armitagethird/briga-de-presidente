@@ -1,0 +1,338 @@
+:root {
+    --tinta: rgb(15, 17, 38);
+    --papel: rgb(255, 252, 240);
+    --painel: rgb(25, 28, 58);
+    --painel-claro: rgb(52, 57, 100);
+    --apagado: rgb(184, 189, 214);
+    --desligado: rgb(108, 113, 148);
+}
+
+.jogador-0 { --dono: rgb(232, 82, 70); }
+.jogador-1 { --dono: rgb(82, 164, 255); }
+.jogador-2 { --dono: rgb(246, 218, 58); }
+.jogador-3 { --dono: rgb(63, 190, 104); }
+.jogador-4 { --dono: rgb(206, 209, 215); }
+.jogador-5 { --dono: rgb(178, 98, 222); }
+
+.tela { position: absolute; top: 0; right: 0; bottom: 0; left: 0; color: var(--papel); font-size: 19px; }
+.impacto { -unity-font-style: italic; }
+.sumido { display: none; }
+
+.linha { flex-direction: row; align-items: center; justify-content: space-between; }
+.rotulo { color: var(--apagado); font-size: 18px; white-space: normal; padding: 0; margin: 0; }
+.valor { font-size: 27px; padding: 0 6px 0 0; margin: 0 0 0 10px; -unity-text-align: middle-right; }
+.valor-dono { color: var(--dono); }
+.conta { color: var(--apagado); font-size: 17px; white-space: normal; padding: 0; margin: 2px 0 0 0; }
+
+/* Botões: viram tecla, afundam quando apertados. */
+.botao {
+    --chapa: var(--painel);
+    --chapa-filete: var(--dono);
+    --chapa-base: rgb(9, 10, 24);
+    --chapa-inclinacao: 6;
+    --chapa-altura: 7;
+    height: 44px;
+    margin: 0 8px;
+    padding: 0 13px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    justify-content: center;
+    transition-property: translate, scale;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out-cubic;
+}
+.botao:hover { --chapa: var(--painel-claro); background-color: rgba(0, 0, 0, 0); translate: 0 -2px; }
+.botao:active { translate: 0 5px; }
+.botao-aberto, .botao-aberto:hover { --chapa: var(--dono); --chapa-viva: 1; }
+.botao-aberto .botao-texto { color: var(--tinta); }
+/* Áreas invisíveis que recebem o clique. */
+.pega { position: absolute; left: 0; right: 0; top: -8px; bottom: -12px; }
+.carta-pega { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.carta:hover > .carta-pega { bottom: -26px; }
+.retrato-pega { position: absolute; }
+.retrato-pega-cabeca { left: 90px; top: 20px; width: 250px; height: 180px; }
+.retrato-pega-laje { left: 0; right: 0; top: 190px; bottom: 0; }
+
+.botao-texto { margin: 0; padding: 0; font-size: 20px; color: var(--papel); -unity-text-align: middle-center; }
+
+/* Topo */
+.topo { position: absolute; left: 0; right: 0; top: 0; flex-direction: row; justify-content: space-between; padding: 0 22px 0 0; }
+.topo-lado { flex-direction: row; flex-shrink: 0; padding-top: 24px; }
+.fita { --chapa: var(--papel); position: absolute; left: 66px; top: 26px; width: 214px; height: 60px; }
+.fita-texto { position: absolute; left: 62px; top: 17px; margin: 0; padding: 0; font-size: 25px; color: var(--tinta); }
+.fita-numero { position: absolute; left: 150px; top: -5px; width: 66px; margin: 0; padding: 0; font-size: 56px; color: var(--dono); -unity-text-align: middle-center; -unity-text-outline-width: 3px; -unity-text-outline-color: var(--tinta); }
+.globo { width: 108px; height: 108px; flex-shrink: 0; margin: -20px 172px 0 10px; border-radius: 54px; border-width: 5px; border-color: var(--papel); background-color: var(--tinta); }
+.terra { flex-grow: 1; margin: 3px; }
+
+.jogadores { flex-direction: row; padding-top: 32px; }
+.jogador {
+    --chapa: var(--dono);
+    --chapa-inclinacao: 8;
+    flex-direction: row;
+    width: 222px;
+    height: 56px;
+    margin: 0 8px 0 34px;
+    transition-property: translate;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-out-back;
+}
+.jogador-da-vez { --chapa-viva: 1; width: 256px; height: 72px; translate: 0 -11px; }
+.jogador-fora { opacity: 0.45; }
+.jogador-janela { position: absolute; left: -36px; top: -34px; bottom: 5px; width: 104px; overflow: hidden; justify-content: flex-end; }
+.jogador-cabeca { position: absolute; left: -10px; bottom: -32px; width: 122px; height: 122px; }
+.jogador-da-vez .jogador-janela { left: -40px; top: -28px; width: 118px; }
+.jogador-da-vez .jogador-cabeca { left: -10px; bottom: -36px; width: 138px; height: 138px; }
+.jogador-nome { position: absolute; left: 80px; right: 56px; top: 6px; margin: 0; padding: 0; font-size: 20px; color: var(--tinta); overflow: hidden; text-overflow: ellipsis; }
+.jogador-dado { position: absolute; left: 78px; bottom: 5px; margin: 0; padding: 0; font-size: 17px; color: var(--tinta); }
+.jogador-territorios { position: absolute; right: 8px; top: -2px; bottom: 0; margin: 0; padding: 0; font-size: 38px; color: var(--papel); -unity-text-align: middle-right; -unity-text-outline-width: 3px; -unity-text-outline-color: var(--tinta); }
+.jogador-da-vez .jogador-nome { left: 90px; right: 68px; top: 10px; font-size: 24px; }
+.jogador-nome-longo { right: 44px; top: 8px; font-size: 17px; }
+.jogador-da-vez .jogador-nome-longo { right: 58px; top: 13px; font-size: 20px; }
+.jogador-nome-enorme { right: 44px; top: 10px; font-size: 14px; }
+.jogador-da-vez .jogador-nome-enorme { right: 58px; top: 16px; font-size: 16px; }
+.jogador-da-vez .jogador-dado { left: 88px; bottom: 9px; font-size: 18px; }
+.jogador-da-vez .jogador-territorios { font-size: 50px; }
+
+/* Quem caiu, e o que fazer */
+.rede { --chapa: var(--tinta); --chapa-inclinacao: 8; position: absolute; left: 50%; top: 122px; translate: -50% 0; height: 60px; padding: 0 28px; flex-direction: row; align-items: center; }
+.rede-aviso { margin: 0; padding: 0; font-size: 22px; }
+.rede .botao { margin: 0 0 0 24px; }
+
+/* Comandante e placar */
+.heroi { position: absolute; left: 0; bottom: 0; width: 520px; height: 480px; }
+.retrato { position: absolute; left: 0; top: 0; width: 430px; height: 366px; }
+.laje { --chapa: var(--dono); --chapa-viva: 1; --chapa-raios: 1; position: absolute; left: 0; top: 64px; width: 430px; height: 302px; }
+.retrato-imagem { position: absolute; left: 4px; top: 0; width: 420px; height: 420px; }
+.faixa-do-nome { --chapa: var(--tinta); position: absolute; left: -20px; top: 296px; width: 392px; height: 54px; rotate: -2.4deg; transform-origin: 0 50%; justify-content: center; }
+.retrato-nome { margin: 0 0 0 42px; padding: 0; font-size: 36px; color: var(--papel); }
+
+.placar { --chapa: var(--painel); --chapa-filete: var(--dono); --chapa-torto: 5; position: absolute; left: -14px; top: 364px; width: 512px; height: 130px; flex-direction: row; padding: 6px 12px 0 28px; }
+.numero-grande { width: 112px; height: 84px; margin: -8px 0 0 0; padding: 0; font-size: 90px; color: var(--dono); -unity-text-align: middle-center; -unity-text-outline-width: 3px; -unity-text-outline-color: var(--tinta); }
+.placar-meio { margin: 12px 0 0 6px; }
+.placar-texto { margin: 0; padding: 0; font-size: 21px; }
+.placar-contas { margin: 3px 0 0 24px; flex-grow: 1; }
+.placar-contas .linha { height: 25px; }
+.placar .valor { font-size: 25px; }
+.mundo { position: absolute; left: 30px; right: 16px; bottom: 21px; height: 23px; }
+.regua { flex-grow: 1; }
+
+/* A vez: duelo, fala, etapas e a ação */
+.vez { position: absolute; left: 524px; right: 566px; bottom: 0; align-items: center; }
+.vez-quadro { width: 830px; height: 300px; }
+.duelo { position: absolute; left: 16px; top: 14px; width: 700px; height: 72px; flex-direction: row; transition-property: translate, opacity; transition-duration: 0.28s; transition-timing-function: ease-out-back; }
+.duelo-fechado { opacity: 0; translate: -50px 0; visibility: hidden; transition-duration: 0s; }
+.duelo-lado { --chapa: var(--dono); --chapa-viva: 1; --chapa-inclinacao: 12; flex-basis: 0; flex-grow: 1; justify-content: center; padding: 0 64px 0 16px; }
+.duelo-lado-direito { padding: 0 16px 0 74px; margin-left: 6px; }
+.duelo-nome { margin: 0; padding: 0; font-size: 31px; white-space: normal; color: var(--tinta); -unity-text-align: middle-center; }
+.contra { --chapa: var(--papel); position: absolute; left: 50%; top: -14px; width: 138px; height: 100px; margin-left: -66px; justify-content: center; align-items: center; }
+.contra-texto { margin: 0; padding: 0; font-size: 28px; color: var(--tinta); }
+
+.falas { position: absolute; left: 16px; right: 12px; top: 112px; height: 76px; flex-direction: row; align-items: center; }
+.falas-com-avanco { right: 202px; }
+.balao { --chapa: var(--papel); flex-grow: 1; flex-shrink: 1; flex-basis: 0; align-self: stretch; margin-right: 18px; padding: 4px 14px 0 20px; justify-content: center; }
+.confronto { margin: 0; padding: 0; font-size: 28px; color: var(--tinta); }
+.aviso { margin: 0; padding: 0; font-size: 19px; white-space: normal; color: rgb(46, 48, 78); }
+.botao-da-fala { height: 50px; margin: 0 12px 6px 4px; }
+
+.quantos-dados { flex-direction: row; }
+.avanco { --chapa: var(--painel); --chapa-filete: var(--dono); --chapa-inclinacao: 8; height: 84px; margin: 0 6px 0 10px; padding: 0 12px 4px 18px; flex-direction: row; align-items: center; }
+.avanco-texto { width: 142px; margin: 0 10px 0 0; padding: 0; font-size: 18px; white-space: normal; -unity-text-align: middle-right; }
+.escolha-de-dados { --chapa: var(--painel); --chapa-filete: var(--dono); --chapa-base: rgb(9, 10, 24); --chapa-torto: 2; --chapa-altura: 7; width: 52px; height: 52px; margin: 0 14px 6px 0; padding: 0; border-width: 0; background-color: rgba(0, 0, 0, 0); justify-content: center; transition-property: translate; transition-duration: 0.12s; }
+.escolha-de-dados:hover { --chapa: var(--painel-claro); background-color: rgba(0, 0, 0, 0); translate: 0 -2px; }
+.escolha-de-dados:active { translate: 0 5px; }
+.escolha-de-dados:disabled { opacity: 0.4; }
+.escolha-de-dados-atual, .escolha-de-dados-atual:hover { --chapa: var(--dono); --chapa-viva: 1; --chapa-filete: rgba(0, 0, 0, 0); translate: 0 -5px; }
+.escolha-texto { margin: 0; padding: 0; font-size: 36px; color: var(--papel); -unity-text-align: middle-center; }
+.escolha-de-dados-atual .escolha-texto { color: var(--papel); -unity-text-outline-width: 2.6px; -unity-text-outline-color: var(--tinta); }
+
+.etapas { position: absolute; left: 20px; top: 208px; height: 68px; flex-direction: row; align-items: center; }
+.etapa { --chapa: var(--painel); --chapa-inclinacao: 9; height: 50px; width: 154px; margin-right: 7px; justify-content: center; }
+.etapa-atual { --chapa: var(--dono); --chapa-viva: 1; height: 68px; width: 176px; }
+.etapa-texto { margin: 0; padding: 0; font-size: 24px; color: var(--apagado); -unity-text-align: middle-center; }
+.etapa-fora { opacity: 0.4; }
+.etapa-atual .etapa-texto { font-size: 34px; color: var(--tinta); }
+
+.avancar {
+    --chapa: var(--dono);
+    --chapa-viva: 1;
+    --chapa-inclinacao: 10;
+    --chapa-torto: 6;
+    --chapa-altura: 11;
+    position: absolute;
+    left: 556px;
+    top: 202px;
+    width: 254px;
+    height: 68px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    justify-content: center;
+    transition-property: translate, scale;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out-cubic;
+}
+.avancar:hover { background-color: rgba(0, 0, 0, 0); scale: 1.03 1.03; }
+.avancar:active { translate: 0 8px; }
+.avancar:disabled { --chapa: var(--desligado); --chapa-viva: 0; --chapa-altura: 0; --chapa-listras: 1; opacity: 1; }
+.avancar-texto { margin: 0; padding: 0; font-size: 33px; color: var(--tinta); -unity-text-align: middle-center; }
+.avancar:disabled .avancar-texto { color: rgb(34, 37, 66); }
+.avancar-discreto, .avancar-discreto:disabled { --chapa: var(--painel); --chapa-filete: var(--dono); --chapa-base: rgb(9, 10, 24); --chapa-viva: 0; --chapa-listras: 0; --chapa-inclinacao: 6; --chapa-torto: 0; --chapa-altura: 7; left: 640px; top: 122px; width: 166px; height: 50px; }
+.avancar-discreto .avancar-texto { font-size: 21px; color: var(--papel); }
+.atacar-texto { font-size: 52px; color: var(--papel); -unity-text-outline-width: 3.4px; -unity-text-outline-color: var(--tinta); }
+
+/* Objetivo, cartas e troca */
+.mao { position: absolute; right: 12px; bottom: 0; width: 552px; height: 236px; }
+.objetivo { --chapa: var(--painel); --chapa-filete: var(--dono); --chapa-base: rgb(9, 10, 24); --chapa-inclinacao: 3; --chapa-altura: 8; position: absolute; left: 8px; top: 42px; width: 190px; height: 170px; margin: 0; padding: 0 12px 10px 12px; border-width: 0; background-color: rgba(0, 0, 0, 0); justify-content: flex-end; transition-property: translate; transition-duration: 0.15s; }
+.objetivo:hover { --chapa: rgb(36, 40, 78); background-color: rgba(0, 0, 0, 0); translate: 0 -3px; }
+.objetivo:active { translate: 0 5px; }
+.aba { --chapa: var(--painel-claro); position: absolute; left: 3px; top: 0; width: 190px; height: 62px; }
+.lacre { position: absolute; left: 73px; top: 30px; width: 46px; height: 46px; border-radius: 23px; border-width: 5px; border-color: var(--tinta); background-color: var(--dono); justify-content: center; }
+.lacre-texto { margin: 0; padding: 0; font-size: 27px; color: var(--tinta); -unity-text-align: middle-center; }
+.objetivo-titulo { margin: 0 0 3px 0; padding: 0; font-size: 23px; color: var(--papel); }
+.objetivo-texto { margin: 0; padding: 0; font-size: 17px; white-space: normal; color: var(--apagado); }
+.objetivo-aberto { justify-content: center; }
+.objetivo-aberto .aba, .objetivo-aberto .lacre { display: none; }
+.objetivo-aberto .objetivo-texto { color: var(--papel); font-size: 18px; }
+
+.cartas { position: absolute; left: 226px; top: 26px; width: 318px; height: 156px; flex-direction: row; justify-content: center; transition-property: translate; transition-duration: 0.25s; transition-timing-function: ease-out-cubic; }
+.mao-sem-troca .cartas { translate: 0 46px; }
+.carta { --chapa: var(--papel); width: 102px; height: 150px; margin: 0; padding: 6px; transition-property: translate, rotate; transition-duration: 0.22s; transition-timing-function: ease-out-back; }
+.carta-esquerda { rotate: -4deg; translate: 0 4px; }
+.carta-direita { rotate: 4deg; translate: 0 4px; }
+.carta-fundo { flex-grow: 1; padding: 12px 8px 6px 8px; background-color: rgb(28, 48, 92); border-radius: 3px; }
+.simbolo { position: absolute; left: 5px; top: 5px; width: 24px; height: 24px; color: var(--papel); }
+.silhueta { flex-grow: 1; color: rgb(233, 228, 208); }
+.carta-nome { margin: 0 0 4px 0; padding: 0; font-size: 17px; white-space: normal; color: var(--tinta); }
+.carta-minha { --chapa: var(--dono); }
+.carta-minha .silhueta { color: var(--dono); }
+.carta-verso { flex-grow: 1; border-radius: 3px; background-color: var(--dono); justify-content: center; }
+.carta-verso-texto { margin: 0; padding: 0; font-size: 64px; color: var(--tinta); -unity-text-align: middle-center; }
+.carta-escolhida { --chapa-viva: 1; translate: 0 -16px; }
+.carta:hover { translate: 0 -26px; rotate: 0deg; }
+.carta-vazia, .carta-vazia:hover { --chapa: var(--painel); --chapa-filete: var(--painel-claro); width: 270px; height: 104px; margin-top: 40px; padding: 10px 16px; translate: 0 0; justify-content: center; }
+.carta-vazia .carta-nome { color: var(--apagado); font-size: 18px; -unity-text-align: middle-center; }
+
+.trocar { --chapa: var(--dono); --chapa-viva: 1; --chapa-inclinacao: 5; --chapa-torto: 4; --chapa-altura: 9; position: absolute; left: 226px; top: 170px; width: 314px; height: 44px; margin: 0; padding: 0; border-width: 0; background-color: rgba(0, 0, 0, 0); justify-content: center; transition-property: translate, scale; transition-duration: 0.12s; }
+.trocar:hover { background-color: rgba(0, 0, 0, 0); scale: 1.02 1.02; }
+.trocar:active { translate: 0 7px; }
+.trocar:disabled { --chapa: var(--desligado); --chapa-viva: 0; --chapa-altura: 0; --chapa-listras: 1; opacity: 1; }
+.trocar-texto { margin: 0; padding: 0; font-size: 28px; color: var(--tinta); -unity-text-align: middle-center; }
+.trocar:disabled .trocar-texto { color: rgb(34, 37, 66); font-size: 24px; }
+
+/* Gavetas */
+.gaveta { --chapa: var(--painel); --chapa-filete: var(--dono); --chapa-inclinacao: 3; position: absolute; right: 22px; top: 106px; width: 440px; padding: 14px 22px 18px 24px; transition-property: translate, opacity; transition-duration: 0.28s; transition-timing-function: ease-out-back; }
+.gaveta-fechada { translate: 50px 0; opacity: 0; visibility: hidden; }
+.gaveta-titulo { margin: 2px 0 2px 0; padding: 0; font-size: 30px; color: var(--papel); }
+.gaveta-texto { margin: 0; padding: 0; font-size: 19px; }
+.linha-da-troca { margin: 4px 0 10px 0; }
+.continentes { margin: 8px 0 12px 0; }
+.continente { flex-direction: row; align-items: center; height: 38px; }
+.continente-nome { width: 152px; margin: 0; padding: 0; font-size: 19px; }
+.continente-casas { width: 134px; height: 24px; }
+.continente-conta { width: 58px; margin: 0; padding: 0; font-size: 18px; color: var(--apagado); -unity-text-align: middle-right; }
+.continente-completo .continente-conta { color: var(--dono); }
+.continente-bonus { --chapa: var(--papel); width: 44px; height: 42px; margin-left: 8px; justify-content: center; }
+.continente-completo .continente-bonus { --chapa: var(--dono); }
+.continente-bonus-texto { margin: 0; padding: 0; font-size: 20px; color: var(--tinta); -unity-text-align: middle-center; }
+.dica { flex-direction: row; margin-top: 12px; }
+.dica-marca { width: 6px; rotate: 6deg; background-color: var(--dono); margin-right: 14px; }
+.dica-texto { flex-shrink: 1; font-size: 19px; white-space: normal; margin: 0; padding: 0; }
+
+/* Histórico */
+.rolagens { margin: 10px 0 14px 0; min-height: 40px; }
+.rolagem { margin-bottom: 10px; }
+.rolagem-numeros { flex-direction: row; align-items: center; }
+.rolagem-dados { font-size: 22px; width: 92px; margin: 0; padding: 0; }
+.rolagem-fim { flex-grow: 1; -unity-text-align: middle-right; }
+.saidas { flex-direction: row; align-items: flex-end; height: 92px; }
+.saida { flex-grow: 1; align-items: center; justify-content: flex-end; }
+.saida-barra { width: 30px; background-color: var(--dono); margin: 2px 0; }
+.saida-vezes { font-size: 16px; color: var(--apagado); margin: 0; padding: 0; }
+.saida-face { font-size: 19px; margin: 0; padding: 0; }
+
+/* O rival entra na batalha, do outro lado. Com uma gaveta aberta, aparece ao lado dela e acima do duelo. */
+.rival { position: absolute; right: 0; bottom: 208px; width: 346px; height: 316px; transition-property: translate, opacity; transition-duration: 0.3s; transition-timing-function: ease-out-back; }
+.retrato-fechado { translate: 380px 0; opacity: 0; }
+.gaveta-aberta .rival { right: 480px; bottom: 316px; }
+.gaveta-aberta .retrato-fechado { translate: 860px 0; }
+.rival-laje { --chapa: var(--dono); --chapa-viva: 1; --chapa-raios: 1; position: absolute; left: 0; right: 0; top: 74px; bottom: 0; }
+.rival-janela { position: absolute; left: 16px; top: 0; width: 330px; bottom: 6px; overflow: hidden; }
+.rival-imagem { position: absolute; left: 0; top: 0; width: 330px; height: 330px; scale: -1 1; }
+.rival-faixa { --chapa: var(--tinta); position: absolute; left: 14px; right: -30px; bottom: -8px; height: 50px; rotate: 2.2deg; justify-content: center; }
+.rival-nome { margin: 0 34px 0 0; padding: 0; font-size: 31px; -unity-text-align: middle-center; }
+
+/* As cenas dos comandantes, por cima de tudo. */
+/* A cor de quem joga fica aqui, e não na tela: o UI Toolkit se perde quando a mesma variável é redefinida três vezes, uma dentro da outra. */
+.mesa { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.palco { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; display: none; }
+.palco-aberto { display: flex; }
+.cena-veu { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(9, 10, 24, 0.38); }
+.cena-veu-cheio { background-color: rgba(9, 10, 24, 0.94); }
+
+.cena-estalo { --chapa: var(--papel); --chapa-viva: 1; position: absolute; left: 292px; top: -62px; width: 236px; height: 136px; justify-content: center; }
+.rival .cena-estalo { left: -60px; }
+.cena-estouro-texto { margin: 0; padding: 0; font-size: 34px; color: var(--tinta); -unity-text-align: middle-center; }
+.cena-carta { --chapa: var(--painel); --chapa-filete: var(--papel); --chapa-raios: 1; position: absolute; left: -46px; top: -66px; width: 92px; height: 132px; }
+
+.cena-faixa { position: absolute; left: -5%; width: 110%; top: 285px; height: 340px; rotate: -4deg; }
+.cena-metade { --chapa: var(--dono); --chapa-viva: 1; --chapa-raios: 1; --chapa-inclinacao: 46; position: absolute; left: -2%; top: 0; width: 52%; height: 340px; }
+.cena-metade-alvo { left: 50%; width: 54%; }
+.cena-metade-inteira { width: 104%; }
+/* O canto arredondado faz o recorte acompanhar a inclinação da faixa; com canto reto ele fica sempre na horizontal. */
+.cena-janela { position: absolute; left: 0; right: 0; top: -190px; bottom: 5px; overflow: hidden; border-radius: 2px; }
+.cena-retrato { position: absolute; left: 13%; bottom: -46px; width: 540px; height: 540px; }
+.cena-retrato-alvo { left: auto; right: 13%; scale: -1 1; }
+.cena-plaqueta { --chapa: var(--tinta); --chapa-inclinacao: 8; position: absolute; height: 58px; padding: 0 30px; justify-content: center; }
+.cena-plaqueta-texto { margin: 0; padding: 0; font-size: 34px; color: var(--papel); -unity-text-align: middle-center; }
+.cena-plaqueta-autor { left: 9%; bottom: -24px; }
+.cena-plaqueta-alvo { right: 9%; bottom: -24px; }
+.cena-estouro { --chapa: var(--papel); --chapa-viva: 1; position: absolute; left: 50%; top: 14px; width: 500px; height: 250px; margin-left: -250px; justify-content: center; }
+.cena-estouro .cena-estouro-texto { font-size: 66px; }
+.cena-lugar { left: 50%; top: 246px; width: 460px; margin-left: -230px; height: 66px; padding: 0 12px; }
+.cena-lugar .cena-plaqueta-texto { font-size: 38px; }
+.cena-continente { position: absolute; left: 41%; top: 108px; margin: 0; padding: 0; font-size: 104px; color: var(--papel); -unity-text-outline-width: 5px; -unity-text-outline-color: var(--tinta); }
+.cena-continente-fechado { left: 42%; top: 48px; }
+.cena-bonus { --chapa: var(--papel); --chapa-viva: 1; position: absolute; right: 9%; top: 196px; width: 340px; height: 180px; justify-content: center; }
+.cena-bonus .cena-estouro-texto { font-size: 44px; }
+
+.cena-lado { --chapa: var(--dono); --chapa-viva: 1; --chapa-raios: 1; --chapa-inclinacao: 60; position: absolute; left: -6%; top: 90px; bottom: 190px; width: 54%; }
+.cena-lado-alvo { position: absolute; right: -6%; top: 90px; bottom: 190px; width: 54%; }
+.cena-cinza { --chapa: rgb(92, 95, 118); --chapa-raios: 1; --chapa-viva: 1; --chapa-inclinacao: 60; position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.cena-cor { --chapa: var(--dono); }
+.cena-lado-janela { position: absolute; left: 0; right: 0; top: -60px; bottom: 5px; overflow: hidden; }
+.cena-lado-retrato { position: absolute; left: 50%; bottom: -70px; width: 860px; height: 860px; margin-left: -410px; }
+.cena-rasgo { position: absolute; bottom: -65px; height: 720px; width: 360px; overflow: hidden; border-radius: 2px; transform-origin: 50% 80%; }
+.cena-rasgo-esquerda { left: 50%; margin-left: -390px; }
+.cena-rasgo-direita { left: 50%; margin-left: -30px; }
+.cena-rasgo-retrato { position: absolute; left: 0; top: 0; width: 720px; height: 720px; }
+.cena-rasgo-retrato-direita { left: -360px; }
+.cena-carimbo { position: absolute; left: 50%; bottom: 350px; width: 560px; height: 150px; margin-left: -290px; rotate: -13deg; border-width: 10px; border-color: rgb(214, 38, 44); background-color: rgba(255, 252, 240, 0.92); justify-content: center; }
+.cena-carimbo-texto { margin: 0; padding: 0; font-size: 104px; color: rgb(214, 38, 44); -unity-text-align: middle-center; }
+.cena-legenda { --chapa: var(--painel); --chapa-filete: var(--papel); --chapa-inclinacao: 14; position: absolute; left: 50%; bottom: 44px; width: 980px; height: 126px; margin-left: -490px; justify-content: center; }
+.cena-legenda-titulo { margin: 0; padding: 0; font-size: 50px; color: var(--papel); -unity-text-align: middle-center; }
+.cena-legenda-detalhe { margin: 2px 0 0 0; padding: 0; font-size: 26px; white-space: normal; color: var(--papel); -unity-text-align: middle-center; }
+
+.cena-coluna { --chapa: var(--dono); --chapa-raios: 1; --chapa-inclinacao: 30; position: absolute; top: -20px; bottom: -20px; }
+.cena-coluna-janela { position: absolute; left: -40px; right: -40px; top: 0; bottom: 210px; overflow: hidden; }
+.cena-coluna-retrato { position: absolute; left: 50%; bottom: -60px; width: 600px; height: 600px; margin-left: -300px; }
+.cena-coluna-placa { --chapa: var(--tinta); --chapa-inclinacao: 8; position: absolute; left: 14px; right: 14px; bottom: 96px; height: 116px; justify-content: center; }
+.cena-coluna-comandante { margin: 0; padding: 0; font-size: 40px; color: var(--papel); -unity-text-align: middle-center; }
+.cena-coluna-nome { margin: 0; padding: 0; font-size: 26px; color: var(--dono); -unity-text-align: middle-center; }
+.cena-titulo { --chapa: var(--papel); --chapa-viva: 1; --chapa-inclinacao: 18; --chapa-torto: 14; position: absolute; left: 50%; top: 190px; width: 1080px; height: 180px; margin-left: -540px; rotate: -3deg; justify-content: center; }
+.cena-titulo-texto { margin: 0; padding: 0; font-size: 100px; color: var(--tinta); -unity-text-align: middle-center; }
+
+.cena-fundo { --chapa: var(--dono); --chapa-raios: 1; position: absolute; left: -40px; right: -40px; top: -40px; bottom: -40px; }
+.cena-podio { position: absolute; left: 50%; bottom: 0; width: 720px; height: 800px; margin-left: -360px; }
+.cena-campeao { position: absolute; left: 0; bottom: 110px; width: 720px; height: 720px; transform-origin: 50% 100%; }
+.cena-degrau { --chapa: var(--painel); --chapa-filete: var(--papel); --chapa-inclinacao: 14; position: absolute; left: 20px; right: 20px; bottom: -20px; height: 170px; padding-bottom: 20px; justify-content: center; }
+.cena-degrau-texto { margin: 0; padding: 0; font-size: 62px; color: var(--papel); -unity-text-align: middle-center; }
+.cena-derrotado { position: absolute; bottom: 0; width: 300px; height: 380px; }
+.cena-derrotado-retrato { position: absolute; left: 0; bottom: 54px; width: 300px; height: 300px; }
+.cena-derrotado-placa { --chapa: var(--dono); --chapa-inclinacao: 8; position: absolute; left: 14px; right: 14px; bottom: -10px; height: 76px; padding-bottom: 8px; justify-content: center; }
+.cena-derrotado-nome { margin: 0; padding: 0; font-size: 28px; color: var(--tinta); -unity-text-align: middle-center; }
+.cena-titulo-da-vitoria { top: 44px; height: 150px; }
+.cena-titulo-da-vitoria .cena-titulo-texto { font-size: 84px; }
+.cena-objetivo { --chapa: var(--tinta); --chapa-inclinacao: 10; position: absolute; left: 50%; top: 222px; width: 900px; padding: 13px 40px; margin-left: -450px; }
+.cena-convite { position: absolute; left: 40px; top: 34px; width: 300px; white-space: normal; margin: 0; padding: 0; font-size: 28px; color: var(--tinta); }
+.confete { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }

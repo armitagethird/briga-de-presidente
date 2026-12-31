@@ -1,0 +1,281 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="Painel.uss" />
+  <ui:Style src="Menu.uss" />
+  <ui:VisualElement name="tela" class="tela" picking-mode="Ignore">
+    <ui:VisualElement name="mesa" class="mesa" picking-mode="Ignore">
+
+      <ui:VisualElement name="rival" class="rival retrato-fechado">
+        <ui:VisualElement name="rivalLaje" class="rival-laje" picking-mode="Ignore" />
+        <ui:VisualElement class="rival-janela" picking-mode="Ignore">
+          <ui:VisualElement name="rivalImagem" class="rival-imagem" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="chapa rival-faixa" picking-mode="Ignore">
+          <ui:Label name="rivalNome" class="impacto rival-nome" picking-mode="Ignore" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement class="topo" picking-mode="Ignore">
+        <ui:VisualElement class="topo-lado" picking-mode="Ignore">
+          <ui:VisualElement name="fita" class="fita">
+            <ui:Label class="fita-texto" text="Rodada" />
+            <ui:Label name="rodada" class="impacto fita-numero" />
+          </ui:VisualElement>
+          <ui:VisualElement class="globo" picking-mode="Ignore">
+            <ui:VisualElement name="terra" class="terra" picking-mode="Ignore" />
+          </ui:VisualElement>
+          <ui:Button name="abrirMenu" class="chapa botao"><ui:Label class="botao-texto" text="Menu" picking-mode="Ignore" /></ui:Button>
+        </ui:VisualElement>
+        <ui:VisualElement name="jogadores" class="jogadores" picking-mode="Ignore" />
+        <ui:VisualElement class="topo-lado" picking-mode="Ignore">
+          <ui:Button name="abrirHistorico" class="chapa botao"><ui:Label class="botao-texto" text="Histórico" picking-mode="Ignore" /></ui:Button>
+          <ui:Button name="abrirInformacoes" class="chapa botao"><ui:Label class="botao-texto" text="Informações" picking-mode="Ignore" /></ui:Button>
+          <ui:Button name="abrirDicas" class="chapa botao"><ui:Label class="botao-texto" text="Dicas" picking-mode="Ignore" /></ui:Button>
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement name="rede" class="chapa rede sumido">
+        <ui:Label name="redeTexto" class="rede-aviso" />
+        <ui:Button name="redeResolver" class="chapa botao"><ui:Label name="redeResolverTexto" class="botao-texto" picking-mode="Ignore" /></ui:Button>
+      </ui:VisualElement>
+
+      <ui:VisualElement class="heroi" picking-mode="Ignore">
+        <ui:VisualElement name="retrato" class="retrato" picking-mode="Ignore">
+          <ui:VisualElement name="laje" class="laje" picking-mode="Ignore" />
+          <ui:VisualElement name="retratoImagem" class="retrato-imagem" picking-mode="Ignore" />
+          <ui:VisualElement class="retrato-pega retrato-pega-cabeca" />
+          <ui:VisualElement class="retrato-pega retrato-pega-laje" />
+        </ui:VisualElement>
+        <ui:VisualElement class="chapa faixa-do-nome" picking-mode="Ignore">
+          <ui:Label name="retratoNome" class="impacto retrato-nome" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="chapa placar">
+          <ui:Label name="territorios" class="impacto numero-grande" />
+          <ui:VisualElement class="placar-meio">
+            <ui:Label class="placar-texto" text="territórios" />
+            <ui:Label name="doMundo" class="placar-texto" />
+          </ui:VisualElement>
+          <ui:VisualElement class="placar-contas">
+            <ui:VisualElement class="linha">
+              <ui:Label class="rotulo" text="Exércitos na mesa" />
+              <ui:Label name="exercitos" class="impacto valor" />
+            </ui:VisualElement>
+            <ui:VisualElement class="linha">
+              <ui:Label class="rotulo" text="Próximo reforço" />
+              <ui:Label name="reforco" class="impacto valor valor-dono" />
+            </ui:VisualElement>
+            <ui:Label name="contaDoReforco" class="conta" />
+          </ui:VisualElement>
+          <ui:VisualElement name="mundo" class="mundo" picking-mode="Ignore" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement class="vez" picking-mode="Ignore">
+        <ui:VisualElement class="vez-quadro" picking-mode="Ignore">
+          <ui:VisualElement name="duelo" class="duelo duelo-fechado">
+            <ui:VisualElement name="atacante" class="chapa duelo-lado"><ui:Label name="atacanteNome" class="impacto duelo-nome" /></ui:VisualElement>
+            <ui:VisualElement name="defensor" class="chapa duelo-lado duelo-lado-direito"><ui:Label name="defensorNome" class="impacto duelo-nome" /></ui:VisualElement>
+            <ui:VisualElement name="contra" class="contra"><ui:Label class="impacto contra-texto" text="contra" /></ui:VisualElement>
+          </ui:VisualElement>
+          <ui:VisualElement name="falas" class="falas">
+            <ui:VisualElement name="balao" class="balao">
+              <ui:Label name="confronto" class="impacto confronto" />
+              <ui:Label name="aviso" class="aviso" enable-rich-text="false" />
+            </ui:VisualElement>
+            <ui:VisualElement name="avanco" class="chapa avanco sumido">
+              <ui:Label name="avancoTexto" class="avanco-texto" />
+              <ui:VisualElement name="quantosAvancam" class="quantos-dados" />
+            </ui:VisualElement>
+            <ui:VisualElement name="quantosDados" class="quantos-dados" />
+            <ui:Button name="jogarPorMim" class="chapa botao botao-da-fala"><ui:Label class="botao-texto" text="Jogar por mim" picking-mode="Ignore" /></ui:Button>
+            <ui:Button name="acelerar" class="chapa botao botao-da-fala"><ui:Label class="botao-texto" text="2x" picking-mode="Ignore" /></ui:Button>
+            <ui:Button name="pular" class="chapa botao botao-da-fala"><ui:Label class="botao-texto" text="Pular" picking-mode="Ignore" /></ui:Button>
+          </ui:VisualElement>
+          <ui:VisualElement name="etapas" class="etapas" picking-mode="Ignore" />
+          <ui:Button name="avancar" class="chapa avancar"><ui:Label name="avancarTexto" class="impacto avancar-texto" picking-mode="Ignore" /></ui:Button>
+          <ui:Button name="atacar" class="chapa avancar atacar"><ui:Label class="impacto avancar-texto atacar-texto" text="Atacar" picking-mode="Ignore" /></ui:Button>
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement name="mao" class="mao" picking-mode="Ignore">
+        <ui:Button name="objetivo" class="chapa objetivo">
+          <ui:VisualElement name="aba" class="aba" picking-mode="Ignore" />
+          <ui:VisualElement class="lacre" picking-mode="Ignore"><ui:Label class="impacto lacre-texto" text="?" picking-mode="Ignore" /></ui:VisualElement>
+          <ui:Label class="impacto objetivo-titulo" text="Objetivo secreto" picking-mode="Ignore" />
+          <ui:Label name="objetivoTexto" class="objetivo-texto" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:VisualElement name="cartas" class="cartas" picking-mode="Ignore" />
+        <ui:Button name="trocar" class="chapa trocar"><ui:Label name="trocarTexto" class="impacto trocar-texto" picking-mode="Ignore" /></ui:Button>
+      </ui:VisualElement>
+
+      <ui:VisualElement name="informacoes" class="chapa gaveta gaveta-fechada">
+        <ui:Label class="impacto gaveta-titulo" text="Continentes" />
+        <ui:Label class="rotulo" text="Quem fecha um continente ganha o bônus." />
+        <ui:VisualElement name="continentes" class="continentes" />
+        <ui:Label class="impacto gaveta-titulo" text="Cartas" />
+        <ui:Label class="rotulo" text="Troque 3 símbolos iguais ou 3 diferentes. O coringa vale qualquer um. Carta colorida é de um país seu: na troca, ele ganha 2 exércitos." />
+        <ui:VisualElement class="linha linha-da-troca"><ui:Label class="gaveta-texto" text="Próxima troca" /><ui:Label name="valorDaTroca" class="impacto valor valor-dono" /></ui:VisualElement>
+        <ui:Label class="impacto gaveta-titulo" text="Peças" />
+        <ui:VisualElement class="linha"><ui:Label class="gaveta-texto" text="Soldado" /><ui:Label class="gaveta-texto" text="1 a 4" /></ui:VisualElement>
+        <ui:VisualElement class="linha"><ui:Label class="gaveta-texto" text="Tanque" /><ui:Label class="gaveta-texto" text="5 a 9" /></ui:VisualElement>
+        <ui:VisualElement class="linha"><ui:Label class="gaveta-texto" text="Avião" /><ui:Label class="gaveta-texto" text="10 ou mais" /></ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement name="historico" class="chapa gaveta gaveta-fechada">
+        <ui:Label class="impacto gaveta-titulo" text="Últimas rolagens" />
+        <ui:Label class="rotulo" text="Ataque na cor de quem atacou, defesa ao lado." />
+        <ui:VisualElement name="rolagens" class="rolagens" />
+        <ui:Label class="impacto gaveta-titulo" text="Quantas vezes saiu cada número" />
+        <ui:VisualElement name="saidas" class="saidas" />
+      </ui:VisualElement>
+
+      <ui:VisualElement name="dicas" class="chapa gaveta gaveta-fechada">
+        <ui:Label name="dicasTitulo" class="impacto gaveta-titulo" />
+        <ui:VisualElement name="listaDeDicas" />
+      </ui:VisualElement>
+
+    </ui:VisualElement>
+    <ui:VisualElement name="palco" class="palco" />
+
+    <ui:VisualElement name="menu" class="menu" picking-mode="Ignore">
+      <ui:VisualElement name="menuEspaco" class="espaco sumido" picking-mode="Ignore">
+        <ui:VisualElement name="menuGlobo" class="espaco-globo" picking-mode="Ignore" />
+      </ui:VisualElement>
+      <ui:VisualElement name="menuVeu" class="menu-veu sumido" picking-mode="Ignore" />
+
+      <ui:VisualElement name="menuAbertura" class="tela-do-menu jogador-1 sumido">
+        <ui:VisualElement name="menuElenco" class="abertura-elenco" picking-mode="Ignore" />
+        <ui:VisualElement class="chapa abertura-titulo" picking-mode="Ignore"><ui:Label name="menuNome" class="impacto abertura-nome" picking-mode="Ignore" /></ui:VisualElement>
+        <ui:VisualElement class="abertura-botoes" picking-mode="Ignore">
+          <ui:Button name="menuJogarOnline" class="chapa avancar botao-do-menu"><ui:Label class="impacto avancar-texto" text="Jogar online" picking-mode="Ignore" /></ui:Button>
+          <ui:Button name="menuContinuar" class="chapa avancar botao-do-menu"><ui:Label class="impacto avancar-texto" text="Continuar" picking-mode="Ignore" /></ui:Button>
+          <ui:Label name="menuGuardada" class="abertura-guardada" picking-mode="Ignore" />
+          <ui:Button name="menuNova" class="chapa avancar botao-do-menu"><ui:Label class="impacto avancar-texto" text="Neste computador" picking-mode="Ignore" /></ui:Button>
+          <ui:VisualElement class="abertura-dupla" picking-mode="Ignore">
+            <ui:Button name="menuComo" class="chapa botao botao-do-menu"><ui:Label class="botao-texto" text="Como jogar" picking-mode="Ignore" /></ui:Button>
+            <ui:Button name="menuAjustar" class="chapa botao botao-do-menu"><ui:Label class="botao-texto" text="Opções" picking-mode="Ignore" /></ui:Button>
+          </ui:VisualElement>
+          <ui:Button name="menuSair" class="chapa botao botao-do-menu"><ui:Label class="botao-texto" text="Sair do jogo" picking-mode="Ignore" /></ui:Button>
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement name="menuOnline" class="tela-do-menu jogador-1 sumido">
+        <ui:VisualElement class="chapa quadro quadro-da-rede">
+          <ui:Label class="impacto quadro-titulo" text="Jogar online" />
+          <ui:VisualElement class="rede-nome">
+            <ui:Label class="rede-rotulo" text="Seu nome" />
+            <ui:TextField name="onlineNome" class="campo campo-da-rede" />
+          </ui:VisualElement>
+          <ui:VisualElement class="rede-lados">
+            <ui:VisualElement class="rede-lado">
+              <ui:Label class="impacto ajuda-titulo" text="Abrir uma sala" />
+              <ui:Label class="ajuda-texto rede-texto" text="Você recebe um código para mandar aos amigos. A partida roda no seu computador: deixe o jogo aberto até o fim." />
+              <ui:Button name="onlineCriar" class="chapa avancar botao-do-menu"><ui:Label class="impacto avancar-texto" text="Criar sala" picking-mode="Ignore" /></ui:Button>
+              <ui:Button name="onlineContinuar" class="chapa botao botao-do-menu"><ui:Label class="botao-texto" text="Continuar a sala guardada" picking-mode="Ignore" /></ui:Button>
+              <ui:Label name="onlineGuardada" class="rede-guardada" />
+            </ui:VisualElement>
+            <ui:VisualElement class="rede-lado">
+              <ui:Label class="impacto ajuda-titulo" text="Entrar numa sala" />
+              <ui:Label class="ajuda-texto rede-texto" text="Digite o código que você recebeu. Se a sua conexão cair no meio da partida, o mesmo código leva você de volta ao seu lugar." />
+              <ui:TextField name="onlineCodigo" class="campo campo-do-codigo" />
+              <ui:Button name="onlineEntrar" class="chapa avancar botao-do-menu"><ui:Label class="impacto avancar-texto" text="Entrar" picking-mode="Ignore" /></ui:Button>
+            </ui:VisualElement>
+          </ui:VisualElement>
+          <ui:VisualElement class="rede-base">
+            <ui:Label name="onlineRecado" class="rede-recado" enable-rich-text="false" />
+            <ui:Button name="onlineVoltar" class="chapa botao"><ui:Label name="onlineVoltarTexto" class="botao-texto" picking-mode="Ignore" /></ui:Button>
+          </ui:VisualElement>
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement name="menuSelecao" class="tela-do-menu sumido">
+        <ui:VisualElement class="selecao-topo jogador-1" picking-mode="Ignore">
+          <ui:Label name="selecaoTitulo" class="impacto selecao-titulo" picking-mode="Ignore" />
+          <ui:VisualElement name="salaPlaca" class="chapa sala-placa"><ui:Label name="salaCodigo" class="impacto sala-codigo" /></ui:VisualElement>
+          <ui:Button name="salaCopiar" class="chapa botao"><ui:Label name="salaCopiarTexto" class="botao-texto" picking-mode="Ignore" /></ui:Button>
+          <ui:Button name="menosGente" class="chapa botao"><ui:Label name="menosGenteTexto" class="botao-texto" picking-mode="Ignore" /></ui:Button>
+          <ui:Button name="maisGente" class="chapa botao"><ui:Label name="maisGenteTexto" class="botao-texto" picking-mode="Ignore" /></ui:Button>
+        </ui:VisualElement>
+        <ui:VisualElement name="menuColunas" class="selecao-colunas" picking-mode="Ignore" />
+        <ui:VisualElement class="selecao-base jogador-1" picking-mode="Ignore">
+          <ui:Button name="selecaoVoltar" class="chapa botao"><ui:Label class="botao-texto" text="Voltar" picking-mode="Ignore" /></ui:Button>
+          <ui:VisualElement class="chapa selecao-aviso" picking-mode="Ignore"><ui:Label name="selecaoAviso" class="selecao-aviso-texto" picking-mode="Ignore" /></ui:VisualElement>
+          <ui:Button name="menuComecar" class="chapa avancar botao-de-comecar"><ui:Label name="menuComecarTexto" class="impacto avancar-texto botao-texto" picking-mode="Ignore" /></ui:Button>
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement name="menuPassagem" class="tela-do-menu sumido">
+        <ui:VisualElement class="passagem" picking-mode="Ignore">
+          <ui:VisualElement class="chapa passagem-laje" picking-mode="Ignore" />
+          <ui:VisualElement class="passagem-janela" picking-mode="Ignore"><ui:VisualElement name="passagemRetrato" class="passagem-retrato" picking-mode="Ignore" /></ui:VisualElement>
+          <ui:VisualElement class="passagem-fala" picking-mode="Ignore">
+            <ui:Label name="passagemNome" class="impacto passagem-nome" picking-mode="Ignore" />
+            <ui:Label name="passagemRecado" class="passagem-recado" picking-mode="Ignore" />
+            <ui:Button name="passagemPronto" class="chapa avancar botao-pronto"><ui:Label class="impacto avancar-texto" text="Sou eu" picking-mode="Ignore" /></ui:Button>
+          </ui:VisualElement>
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement name="menuPausa" class="tela-do-menu jogador-1 sumido">
+        <ui:VisualElement class="chapa quadro">
+          <ui:Label class="impacto quadro-titulo" text="Pausa" />
+          <ui:Button name="pausaContinuar" class="chapa avancar botao-do-menu"><ui:Label class="impacto avancar-texto" text="Continuar" picking-mode="Ignore" /></ui:Button>
+          <ui:Button name="pausaAjustar" class="chapa botao botao-do-menu"><ui:Label class="botao-texto" text="Opções" picking-mode="Ignore" /></ui:Button>
+          <ui:Button name="pausaComo" class="chapa botao botao-do-menu"><ui:Label class="botao-texto" text="Como jogar" picking-mode="Ignore" /></ui:Button>
+          <ui:Button name="pausaPassar" class="chapa botao botao-do-menu"><ui:Label name="pausaPassarTexto" class="botao-texto" picking-mode="Ignore" /></ui:Button>
+          <ui:Button name="pausaRecomecar" class="chapa botao botao-do-menu"><ui:Label class="botao-texto" text="Começar de novo" picking-mode="Ignore" /></ui:Button>
+          <ui:Button name="pausaSair" class="chapa botao botao-do-menu"><ui:Label class="botao-texto" text="Sair para o menu" picking-mode="Ignore" /></ui:Button>
+          <ui:Label name="pausaNota" class="quadro-nota" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement name="menuOpcoes" class="tela-do-menu jogador-1 sumido">
+        <ui:VisualElement class="chapa quadro quadro-largo">
+          <ui:Label class="impacto quadro-titulo" text="Opções" />
+          <ui:VisualElement class="opcao">
+            <ui:Label class="opcao-nome" text="Volume" />
+            <ui:Button name="volumeMenos" class="chapa botao botao-curto"><ui:Label class="botao-texto" text="−" picking-mode="Ignore" /></ui:Button>
+            <ui:Label name="volumeTexto" class="impacto opcao-valor" />
+            <ui:Button name="volumeMais" class="chapa botao botao-curto"><ui:Label class="botao-texto" text="+" picking-mode="Ignore" /></ui:Button>
+          </ui:VisualElement>
+          <ui:VisualElement class="opcao">
+            <ui:Label class="opcao-nome" text="Tela" />
+            <ui:Button name="trocarTela" class="chapa botao botao-de-opcao"><ui:Label name="trocarTelaTexto" class="botao-texto" picking-mode="Ignore" /></ui:Button>
+          </ui:VisualElement>
+          <ui:VisualElement class="opcao">
+            <ui:Label class="opcao-nome" text="Animações dos comandantes" />
+            <ui:Button name="trocarCenas" class="chapa botao botao-de-opcao"><ui:Label name="trocarCenasTexto" class="botao-texto" picking-mode="Ignore" /></ui:Button>
+          </ui:VisualElement>
+          <ui:Button name="opcoesVoltar" class="chapa avancar botao-do-menu"><ui:Label class="impacto avancar-texto" text="Voltar" picking-mode="Ignore" /></ui:Button>
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement name="menuAjuda" class="tela-do-menu jogador-1 sumido">
+        <ui:VisualElement class="chapa quadro quadro-de-texto">
+          <ui:Label class="impacto quadro-titulo" text="Como jogar" />
+          <ui:Label class="impacto ajuda-titulo" text="Para vencer" />
+          <ui:Label class="ajuda-texto" text="Cada um recebe um objetivo secreto. Vence quem cumprir o seu primeiro, na própria vez." />
+          <ui:Label class="impacto ajuda-titulo" text="1. Reforço" />
+          <ui:Label class="ajuda-texto" text="Você recebe metade dos seus territórios em exércitos, no mínimo 3, e mais o bônus de cada continente inteiro. Três cartas que combinam viram exércitos extras. Na primeira rodada é só isso." />
+          <ui:Label class="impacto ajuda-titulo" text="2. Ataque" />
+          <ui:Label class="ajuda-texto" text="Clique num país seu e depois num vizinho inimigo. Cada lado joga até 3 dados: o maior enfrenta o maior, e o empate é da defesa. Segure o mouse, balance e solte para arremessar." />
+          <ui:Label class="impacto ajuda-titulo" text="3. Movimento" />
+          <ui:Label class="ajuda-texto" text="Passe exércitos entre vizinhos seus. Cada um anda uma vez, e 1 sempre fica. Quem conquistou algum território ganha uma carta." />
+          <ui:Label class="impacto ajuda-titulo" text="Teclas" />
+          <ui:Label class="ajuda-texto" text="Botão direito desfaz a escolha. Esc abre a pausa." />
+          <ui:Button name="ajudaVoltar" class="chapa avancar botao-do-menu"><ui:Label class="impacto avancar-texto" text="Voltar" picking-mode="Ignore" /></ui:Button>
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement name="menuFim" class="tela-do-menu sumido">
+        <ui:VisualElement class="fim" picking-mode="Ignore">
+          <ui:VisualElement class="chapa fim-faixa" picking-mode="Ignore"><ui:Label name="fimTitulo" class="impacto fim-titulo" picking-mode="Ignore" /></ui:VisualElement>
+          <ui:VisualElement name="fimLista" class="fim-lista" picking-mode="Ignore" />
+          <ui:VisualElement class="fim-botoes" picking-mode="Ignore">
+            <ui:Button name="fimMenu" class="chapa botao"><ui:Label class="botao-texto" text="Voltar ao menu" picking-mode="Ignore" /></ui:Button>
+            <ui:Button name="fimDeNovo" class="chapa avancar botao-de-comecar"><ui:Label name="fimDeNovoTexto" class="impacto avancar-texto" picking-mode="Ignore" /></ui:Button>
+          </ui:VisualElement>
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

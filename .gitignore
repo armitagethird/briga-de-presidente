@@ -1,0 +1,24 @@
+# Unity recria tudo isto ao abrir o projeto
+/Library/
+/Temp/
+/Obj/
+/Logs/
+/UserSettings/
+/MemoryCaptures/
+/Recordings/
+
+# O jogo pronto vai em Releases, não no código
+/Builds/
+
+# Gerados pelo editor de código
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.sln
+*.slnx
+*.user
+
+# Segredos nunca entram
+.env
+.env.*

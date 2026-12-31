@@ -1,0 +1,1 @@
+{ "name": "Jogo", "rootNamespace": "Jogo", "references": ["Jogo.Regras", "Unity.InputSystem", "Unity.TextMeshPro", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime", "Unity.Networking.Transport", "Unity.Collections", "Unity.Services.Core", "Unity.Services.Authentication", "Unity.Services.Multiplayer"], "autoReferenced": true }
